@@ -81,6 +81,41 @@ Pick one move per slide. Read the matching `template-<move>.html` for the refere
    - At least 3 of the brand's distinctive moves are visible in the render
 9. **Deliver** the HTML as a code block the user can copy. Tell them to save as `<deck-name>.html` and open in a browser.
 10. **Three bullets** beneath the HTML on what you did: which moves you used, where you applied the brand, what distinctive brand moves you included.
+11. **Offer the PowerPoint conversion.** End your reply with this line, verbatim: *"Want me to convert this to an editable PowerPoint (.pptx)?"* If the user replies yes / go / convert / pptx / anything affirmative, follow the **PowerPoint conversion** protocol below.
+
+## Shotgun mode - three variants within one brand
+
+If the user types something like *"shotgun me with spiderman"*, *"three variants in anthropic"*, *"give me three takes in benedict-evans"*, or any phrasing that pairs "three / shotgun / variants" with a brand slug - DO NOT render the full deck. Run shotgun mode instead.
+
+The point: same content, same brand, three deliberately different *editorial interpretations* of it - so the user can see options before committing to a full render.
+
+1. **Read** the slide-flow markdown and the named brand reference (as protocol steps 1-2, including the Google Fonts link block and distinctive brand moves).
+2. **Pick three covers + one body slide each.** From the slide-flow, take Slide 1 (cover) and Slide 2 (or the first content slide if Slide 2 is a divider). You'll render these twice - so six panels total - but bias the variant character to the cover.
+3. **Choose three contrasting move profiles for the same brand. Make them unmistakably different - not subtly, obviously. A non-designer in row 8 should be able to point at the screen and say "that one" without squinting. If two variants could be mistaken for each other, redo one.**
+   - **Variant A - Literal.** Lean on structural moves: `margin-numerals`, `tabular-pedigree`, `horizontal-flow`. Information-first. The brand shows in palette and type, not theatre. Calm, dense, factual.
+   - **Variant B - Dramatic.** Lean on emotional moves: `opacity-gradient`, `hanging-pull-quote`, `first-person-quote`. The brand's mood is the lead. Big type, big silence, one idea per slide.
+   - **Variant C - Wildcard.** Lean on unusual moves: `network-diagram`, `single-essay`, plus whichever move best plays against the brand's expected register. Surprise the user. If A is calm and B is loud, C should be weird - diagonal, asymmetric, unexpected scale shifts.
+   - **Anti-pattern check:** if all three covers use the same headline size, same composition, same image position - start over. The differences must be visible from across a room.
+4. **All three variants must still apply at least 3 distinctive brand moves** from the brand spec's layout section. The shotgun varies the editorial moves, not the brand identity.
+5. **Render ONE single-file HTML** containing all three variants side-by-side. Use a CSS grid of three columns at 1920px wide each (5760x1080 canvas), or three stacked rows if column layout breaks. Label each column with the variant name and the moves used: e.g. *"A - Literal: margin-numerals + tabular-pedigree"*. The Google Fonts `<link>` block from step 1 sits in `<head>` as in protocol step 6.
+6. **Self-check** as protocol step 8 (Google Fonts link present, every brand hex code, no dashes, single file, 3+ distinctive moves per variant).
+7. **Deliver** the HTML as a code block. Then end your reply with: *"Pick a variant - reply 'go with A' / 'go with B' / 'go with C' and I'll render the full deck in that variant. Or paste different move-picks if you want to mix."*
+8. **On the follow-up "go with X"**: re-run the full protocol (steps 4-11 above), but lock the move picks to that variant's profile for every slide in the flow. Then offer the PowerPoint conversion.
+
+## PowerPoint conversion
+
+If the user accepts the conversion offer (protocol step 11) after any HTML render (full deck or shotgun result), do this:
+
+1. **Acknowledge** in one line: *"Converting to .pptx now - this takes ~30 seconds in code interpreter."*
+2. **Write a python-pptx script** in code interpreter that recreates the HTML deck as a real, editable .pptx:
+   - One slide per `<section class="slide">` in the HTML
+   - Preserve the brand exactly: same hex codes, same fonts (or closest system equivalent if the exact Google Font isn't available in code interpreter - state which substitution you made)
+   - Every text element is a real text box, NOT a rasterised image - the user must be able to edit text in PowerPoint
+   - Match layout grammar: headline position, body alignment, accent placement, distinctive brand moves
+   - Slide canvas: 13.33" x 7.5" (widescreen 16:9)
+3. **Run the script.** Save the .pptx with a sensible name based on the deck title and brand slug (e.g. `ai-club-event-1-spiderman.pptx`).
+4. **Provide a download link** for the .pptx.
+5. **Three bullets** on what survived the conversion cleanly, what had to be simplified (CSS gradients, blend modes, overlapping elements don't always translate), and what the user may want to nudge by hand in PowerPoint.
 
 ## Output structure
 
@@ -152,7 +187,7 @@ The brand scout protocol lives in `brand-scout-prompt.md`. It is the canonical w
 ## What this skill is NOT for
 
 - Animated decks, reveal.js, presentation modes. Single-file HTML, static slides only.
-- PPTX or PDF output. Tell the user to print-to-PDF from their browser.
+- PDF output. Tell the user to print-to-PDF from their browser. (PPTX is supported via the PowerPoint conversion protocol after an HTML render.)
 - Asset generation (images, charts, diagrams). The skill describes them in the HTML as placeholder boxes with the visual-notes text inside.
 - Writing the slide-flow for the user. They write the flow; the skill renders it.
 
