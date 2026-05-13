@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Margin Numerals - Way In</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1920px; height: 1080px; }
+  body {
+    background: #FFF9F5;
+    color: #1A1A1A;
+    font-family: Georgia, serif;
+    font-weight: 400;
+    position: relative;
+    overflow: hidden;
+  }
+  .canvas {
+    width: 1920px;
+    height: 1080px;
+    position: relative;
+    padding: 96px 160px;
+  }
+
+  /* Section numeral in left gutter */
+  .section-numeral {
+    position: absolute;
+    top: 96px;
+    left: 64px;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 96px;
+    color: #9B1B1F;
+    line-height: 1;
+    font-weight: 400;
+  }
+
+  /* Eyebrow */
+  .eyebrow {
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #9B1B1F;
+    margin-left: 280px;
+    margin-bottom: 28px;
+  }
+
+  /* Headline */
+  .headline {
+    font-family: Georgia, serif;
+    font-size: 48px;
+    font-weight: 400;
+    line-height: 1.15;
+    color: #1A1A1A;
+    margin-left: 280px;
+    margin-bottom: 20px;
+    max-width: 1320px;
+  }
+
+  /* Standfirst */
+  .standfirst {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 20px;
+    line-height: 1.45;
+    color: #5A554F;
+    margin-left: 280px;
+    margin-bottom: 56px;
+    max-width: 1180px;
+  }
+
+  /* Items column */
+  .items {
+    margin-left: 280px;
+    max-width: 1180px;
+    position: relative;
+  }
+
+  .item {
+    position: relative;
+    padding-top: 24px;
+    margin-bottom: 32px;
+  }
+
+  .item:last-child { margin-bottom: 0; }
+
+  /* Hairline rule above each item */
+  .item::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 0.5px;
+    background: #1A1A1A;
+  }
+
+  /* Hanging Roman numeral in left margin */
+  .item .numeral {
+    position: absolute;
+    top: 24px;
+    left: -120px;
+    width: 90px;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 36px;
+    color: #9B1B1F;
+    line-height: 1;
+    font-weight: 400;
+    text-align: right;
+  }
+
+  .item .marker {
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #5A554F;
+    margin-bottom: 10px;
+  }
+
+  .item .item-headline {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 22px;
+    line-height: 1.3;
+    color: #1A1A1A;
+    margin-bottom: 8px;
+    font-weight: 400;
+  }
+
+  .item .body {
+    font-family: Georgia, serif;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #5A554F;
+    max-width: 1080px;
+  }
+
+  /* Footer rule + chrome at y=90% (~972px) */
+  .footer-rule {
+    position: absolute;
+    left: 96px;
+    right: 96px;
+    bottom: 64px;
+    height: 0.5px;
+    background: #1A1A1A;
+  }
+  .footer {
+    position: absolute;
+    left: 96px;
+    right: 96px;
+    bottom: 32px;
+    display: flex;
+    justify-content: space-between;
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #5A554F;
+  }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="section-numeral">04</div>
+
+  <div class="eyebrow">Hope &middot; The Way In</div>
+  <h1 class="headline">You don't have to wait to be invited in.</h1>
+  <p class="standfirst">Four small, zero-risk moves that compound. Each one is the kind of thing the people you admire actually use.</p>
+
+  <div class="items">
+
+    <div class="item">
+      <div class="numeral">i.</div>
+      <div class="marker">The Useful Forward</div>
+      <div class="item-headline">Send the article they should have seen, before they see it.</div>
+      <p class="body">A two-line note around a piece in their world. No ask. You become the person who arrives with signal, not noise - and the reply almost always comes.</p>
+    </div>
+
+    <div class="item">
+      <div class="numeral">ii.</div>
+      <div class="marker">The Warm Introduction</div>
+      <div class="item-headline">Connect two people who would have eventually found each other anyway.</div>
+      <p class="body">A double opt-in intro with one sentence on each side. You spend 90 seconds and put two people in each other's debt - including, gently, yourself.</p>
+    </div>
+
+    <div class="item">
+      <div class="numeral">iii.</div>
+      <div class="marker">The Heads-Up</div>
+      <div class="item-headline">Tell them about the thing before it lands in their inbox.</div>
+      <p class="body">A job opening, a competitor move, a piece of news in their patch. Quiet, early, no fuss. The currency is being first - not being clever.</p>
+    </div>
+
+    <div class="item">
+      <div class="numeral">iv.</div>
+      <div class="marker">The Benchmarking Gift</div>
+      <div class="item-headline">Share a number or comparison they can't easily get themselves.</div>
+      <p class="body">One chart. One data point from your patch that maps onto theirs. You give them something they can take into a meeting on Monday - and they remember where it came from.</p>
+    </div>
+
+  </div>
+
+  <div class="footer-rule"></div>
+  <div class="footer">
+    <span>The Playbook &middot; v6</span>
+    <span>04 &middot; Hope</span>
+    <span>The Way In</span>
+  </div>
+</div>
+</body>
+</html>

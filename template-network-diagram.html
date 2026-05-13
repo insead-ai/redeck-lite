@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>network-diagram</title>
+<style>
+  :root {
+    --paper: #FFF9F5;
+    --paper-strong: #FFF1E5;
+    --ink: #1A1A1A;
+    --ink-soft: #5A554F;
+    --accent: #9B1B1F;
+  }
+  html, body { margin: 0; padding: 0; background: var(--paper); font-family: Georgia, "Times New Roman", serif; color: var(--ink); }
+  .slide { width: 1920px; height: 1080px; position: relative; box-sizing: border-box; padding: 112px 96px; }
+  .numeral { position: absolute; left: 32px; top: 200px; font-family: Georgia, serif; font-style: italic; font-size: 96pt; color: var(--accent); line-height: 1; }
+  .eyebrow { font-family: Helvetica, Arial, sans-serif; font-size: 11pt; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
+  .header { margin-left: 192px; }
+  .header h1 { font-family: Georgia, serif; font-weight: 400; font-size: 48pt; line-height: 1.08; margin: 24px 0 24px 0; }
+  .header .standfirst { font-style: italic; font-size: 22pt; line-height: 1.42; max-width: 1100px; margin: 0; }
+  .canvas { position: absolute; left: 96px; right: 96px; top: 360px; bottom: 130px; }
+  .closing { position: absolute; left: 192px; right: 96px; bottom: 92px; font-style: italic; font-size: 16pt; line-height: 1.4; color: var(--ink); }
+  .footer { position: absolute; left: 96px; right: 96px; bottom: 28px; border-top: 0.5pt solid var(--ink); padding-top: 12px; font-family: Helvetica, Arial, sans-serif; font-size: 10pt; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-soft); display: flex; justify-content: space-between; }
+</style></head><body>
+<section class="slide">
+  <div class="numeral">07</div>
+  <div class="header">
+    <span class="eyebrow">Networks that compound</span>
+    <h1>One relationship, tended well, becomes a forest.</h1>
+    <p class="standfirst">Four anchor relationships - BT, Centrica, Arthur Andersen, Procter &amp; Gamble - illustrate how a single point of entry can propagate across British corporate life for decades.</p>
+  </div>
+  <div class="canvas">
+    <svg viewBox="0 0 1728 540" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      <style>
+        .conn { stroke: #5A554F; stroke-width: 0.5; fill: none; opacity: 0.55; }
+        .conn-cross { stroke: #9B1B1F; stroke-width: 0.75; fill: none; opacity: 0.85; }
+        .hub { fill: #FFF1E5; stroke: #1A1A1A; stroke-width: 0.5; }
+        .hub-name { font-family: Helvetica, Arial, sans-serif; font-size: 13pt; letter-spacing: 0.22em; fill: #9B1B1F; text-transform: uppercase; }
+        .hub-tag { font-family: Georgia, serif; font-style: italic; font-size: 12pt; fill: #1A1A1A; }
+        .name { font-family: Georgia, serif; font-size: 12pt; fill: #1A1A1A; }
+        .trace { font-family: Helvetica, Arial, sans-serif; font-size: 8pt; letter-spacing: 0.05em; fill: #5A554F; }
+        .cross-name { font-family: Georgia, serif; font-style: italic; font-size: 13pt; fill: #9B1B1F; }
+      </style>
+      <!-- BT hub (top-left) -->
+      <g transform="translate(360,140)">
+        <line x1="0" y1="0" x2="-260" y2="-90" class="conn"/>
+        <line x1="0" y1="0" x2="-280" y2="20" class="conn"/>
+        <line x1="0" y1="0" x2="-260" y2="120" class="conn"/>
+        <line x1="0" y1="0" x2="540" y2="60" class="conn-cross"/>
+        <line x1="0" y1="0" x2="540" y2="160" class="conn-cross"/>
+        <circle r="55" class="hub"/>
+        <text text-anchor="middle" y="-4" class="hub-name">BT</text>
+        <text text-anchor="middle" y="22" class="hub-tag">From one board</text>
+        <text text-anchor="middle" y="40" class="hub-tag">relationship</text>
+        <text x="-280" y="-90" text-anchor="end" class="name">Adam Crozier</text>
+        <text x="-280" y="-74" text-anchor="end" class="trace">CEO ITV → CHAIR BT</text>
+        <text x="-300" y="20" text-anchor="end" class="name">Mike Rake</text>
+        <text x="-300" y="36" text-anchor="end" class="trace">CHAIR BT → DIRECTOR WORLDPAY</text>
+        <text x="-280" y="120" text-anchor="end" class="name">Ian Livingston</text>
+        <text x="-280" y="136" text-anchor="end" class="trace">CEO BT → CHAIR DIXONS</text>
+      </g>
+      <!-- P&G hub (top-right) -->
+      <g transform="translate(1380,140)">
+        <line x1="0" y1="0" x2="200" y2="-90" class="conn"/>
+        <line x1="0" y1="0" x2="220" y2="20" class="conn"/>
+        <line x1="0" y1="0" x2="200" y2="120" class="conn"/>
+        <line x1="0" y1="0" x2="-480" y2="60" class="conn-cross"/>
+        <line x1="0" y1="0" x2="-480" y2="160" class="conn-cross"/>
+        <circle r="55" class="hub"/>
+        <text text-anchor="middle" y="-4" class="hub-name">P&amp;G</text>
+        <text text-anchor="middle" y="22" class="hub-tag">The FMCG school</text>
+        <text text-anchor="middle" y="40" class="hub-tag">for British CEOs</text>
+        <text x="200" y="-90" class="name">Jeremy Darroch</text>
+        <text x="200" y="-74" class="trace">P&amp;G → CEO SKY → CHAIR RECKITT</text>
+        <text x="220" y="20" class="name">Richard Baker</text>
+        <text x="220" y="36" class="trace">P&amp;G → CEO ALLIANCE BOOTS</text>
+        <text x="200" y="120" class="name">Paul Geddes</text>
+        <text x="200" y="136" class="trace">P&amp;G → CEO DIRECT LINE</text>
+      </g>
+      <!-- Cross-pollinators (centre, between BT and P&G) -->
+      <g transform="translate(870,200)">
+        <text text-anchor="middle" class="cross-name">Allison Kirkby</text>
+        <text text-anchor="middle" y="14" class="trace">P&amp;G → CEO BT</text>
+      </g>
+      <g transform="translate(870,300)">
+        <text text-anchor="middle" class="cross-name">Phil Jansen</text>
+        <text text-anchor="middle" y="14" class="trace">P&amp;G → CEO BT → CHAIR WPP</text>
+      </g>
+      <!-- Centrica hub (bottom-left) -->
+      <g transform="translate(360,440)">
+        <line x1="0" y1="0" x2="-260" y2="-30" class="conn"/>
+        <line x1="0" y1="0" x2="-280" y2="60" class="conn"/>
+        <circle r="55" class="hub"/>
+        <text text-anchor="middle" y="-4" class="hub-name">CENTRICA</text>
+        <text text-anchor="middle" y="22" class="hub-tag">A generation</text>
+        <text text-anchor="middle" y="40" class="hub-tag">of leaders</text>
+        <text x="-280" y="-30" text-anchor="end" class="name">Roger Carr</text>
+        <text x="-280" y="-14" text-anchor="end" class="trace">CHAIR CENTRICA → CHAIR BAE</text>
+        <text x="-300" y="60" text-anchor="end" class="name">Sam Laidlaw</text>
+        <text x="-300" y="76" text-anchor="end" class="trace">CEO CENTRICA → CHAIR NEPTUNE</text>
+      </g>
+      <!-- Arthur Andersen hub (bottom-right) -->
+      <g transform="translate(1380,440)">
+        <line x1="0" y1="0" x2="200" y2="-30" class="conn"/>
+        <line x1="0" y1="0" x2="220" y2="60" class="conn"/>
+        <circle r="55" class="hub"/>
+        <text text-anchor="middle" y="-12" class="hub-name">ARTHUR</text>
+        <text text-anchor="middle" y="6" class="hub-name">ANDERSEN</text>
+        <text text-anchor="middle" y="32" class="hub-tag">The alumni who</text>
+        <text text-anchor="middle" y="50" class="hub-tag">ran British plc</text>
+        <text x="200" y="-30" class="name">Tim Score</text>
+        <text x="200" y="-14" class="trace">CFO ARM → CHAIR BRITISH LAND</text>
+        <text x="220" y="60" class="name">Ian Dyson</text>
+        <text x="220" y="76" class="trace">FD M&amp;S → CHAIR ASOS</text>
+      </g>
+    </svg>
+  </div>
+  <div class="closing">One well-tended relationship in each of these organisations became dozens. That is how networks compound.</div>
+  <div class="footer">
+    <span>The Senior Relationship Playbook</span>
+    <span>07  ·  Networks That Compound</span>
+    <span>08</span>
+  </div>
+</section>
+</body></html>

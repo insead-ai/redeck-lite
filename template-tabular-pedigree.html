@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>tabular-pedigree</title>
+<style>
+  :root {
+    --paper: #FFF9F5;
+    --ink: #1A1A1A;
+    --ink-soft: #5A554F;
+    --accent: #9B1B1F;
+  }
+  html, body { margin: 0; padding: 0; background: var(--paper); font-family: Georgia, "Times New Roman", serif; color: var(--ink); }
+  .slide { width: 1920px; height: 1080px; position: relative; box-sizing: border-box; padding: 112px 96px; }
+  .numeral { position: absolute; left: 32px; top: 200px; font-family: Georgia, serif; font-style: italic; font-size: 96pt; color: var(--accent); line-height: 1; }
+  .eyebrow { font-family: Helvetica, Arial, sans-serif; font-size: 11pt; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
+  .header { margin-left: 192px; }
+  .header h1 { font-family: Georgia, serif; font-weight: 400; font-size: 48pt; line-height: 1.08; margin: 24px 0 24px 0; }
+  .header .standfirst { font-style: italic; font-size: 22pt; line-height: 1.42; max-width: 1100px; margin: 0; }
+  table.pedigree { margin: 56px 0 0 192px; border-collapse: collapse; max-width: 1500px; width: 100%; font-family: Georgia, serif; }
+  table.pedigree thead th { font-family: Georgia, serif; font-style: italic; font-weight: 400; font-size: 17pt; text-align: left; padding: 0 24px 14px 0; border-bottom: 0.75pt solid var(--ink); color: var(--ink); }
+  table.pedigree tbody td { padding: 16px 24px 8px 0; vertical-align: top; border-bottom: 0.5pt solid rgba(26,26,26,0.18); }
+  table.pedigree tbody td:last-child { padding-right: 0; }
+  table.pedigree .name { font-family: Georgia, serif; font-size: 13pt; font-weight: 400; color: var(--ink); display: block; margin-bottom: 4px; }
+  table.pedigree .trace { font-family: Helvetica, Arial, sans-serif; font-size: 8pt; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-soft); display: block; }
+  table.pedigree .cross .name { font-style: italic; color: var(--accent); }
+  .closing { margin: 40px 0 0 192px; max-width: 1100px; font-style: italic; font-size: 16pt; line-height: 1.4; border-top: 0.5pt solid var(--ink); padding-top: 16px; }
+  .footer { position: absolute; left: 96px; right: 96px; bottom: 64px; border-top: 0.5pt solid var(--ink); padding-top: 14px; font-family: Helvetica, Arial, sans-serif; font-size: 10pt; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-soft); display: flex; justify-content: space-between; }
+</style></head><body>
+<section class="slide">
+  <div class="numeral">07</div>
+  <div class="header">
+    <span class="eyebrow">Networks that compound</span>
+    <h1>One relationship, tended well, becomes a forest.</h1>
+    <p class="standfirst">Four anchor relationships propagate across British corporate life for decades. Italic-red names appear in two columns, the cross-pollinators.</p>
+  </div>
+  <table class="pedigree">
+    <thead>
+      <tr>
+        <th>BT</th>
+        <th>Centrica</th>
+        <th>Arthur Andersen</th>
+        <th>Procter &amp; Gamble</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="name">Adam Crozier</span><span class="trace">CEO ITV → Chair BT</span></td>
+        <td><span class="name">Roger Carr</span><span class="trace">Chair Centrica → Chair BAE</span></td>
+        <td><span class="name">Tim Score</span><span class="trace">CFO ARM → Chair British Land</span></td>
+        <td><span class="name">Jeremy Darroch</span><span class="trace">P&amp;G → CEO Sky → Chair Reckitt</span></td>
+      </tr>
+      <tr>
+        <td><span class="name">Mike Rake</span><span class="trace">Chair BT → Director Worldpay</span></td>
+        <td><span class="name">Phil Bentley</span><span class="trace">MD British Gas → CEO Mitie</span></td>
+        <td><span class="name">Rick Medlock</span><span class="trace">CFO Worldpay, Inmarsat, NDS</span></td>
+        <td><span class="name">Richard Baker</span><span class="trace">P&amp;G → CEO Alliance Boots</span></td>
+      </tr>
+      <tr>
+        <td><span class="name">Ian Livingston</span><span class="trace">CEO BT → Chair Dixons</span></td>
+        <td><span class="name">Sam Laidlaw</span><span class="trace">CEO Centrica → Chair Neptune</span></td>
+        <td><span class="name">Ian Dyson</span><span class="trace">FD M&amp;S → Chair ASOS</span></td>
+        <td><span class="name">Paul Geddes</span><span class="trace">P&amp;G → CEO Direct Line</span></td>
+      </tr>
+      <tr class="cross">
+        <td><span class="name">Allison Kirkby</span><span class="trace">P&amp;G → CEO BT</span></td>
+        <td><span class="name">Nick Luff</span><span class="trace">CFO Centrica → CFO RELX</span></td>
+        <td><span class="name">James Gibson</span><span class="trace">Senior FTSE roles</span></td>
+        <td><span class="name">Allison Kirkby</span><span class="trace">P&amp;G → CEO BT</span></td>
+      </tr>
+      <tr class="cross">
+        <td><span class="name">Phil Jansen</span><span class="trace">P&amp;G → CEO BT → Chair WPP</span></td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td><span class="name">Phil Jansen</span><span class="trace">P&amp;G → CEO BT → Chair WPP</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="closing">One well-tended relationship in each of these organisations became dozens. That is how networks compound.</p>
+  <div class="footer">
+    <span>The Senior Relationship Playbook</span>
+    <span>07  ·  Networks That Compound</span>
+    <span>08</span>
+  </div>
+</section>
+</body></html>

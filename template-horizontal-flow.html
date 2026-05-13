@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Horizontal Flow - Why Most People Lose What They Built</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1920px; height: 1080px; }
+  body {
+    background: #FFF9F5;
+    color: #1A1A1A;
+    font-family: Georgia, serif;
+    font-weight: 400;
+    position: relative;
+    overflow: hidden;
+  }
+  .canvas {
+    width: 1920px;
+    height: 1080px;
+    position: relative;
+    padding: 96px 160px;
+  }
+
+  /* Section numeral in left gutter */
+  .section-numeral {
+    position: absolute;
+    top: 96px;
+    left: 64px;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 96px;
+    color: #9B1B1F;
+    line-height: 1;
+    font-weight: 400;
+  }
+
+  /* Eyebrow */
+  .eyebrow {
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #9B1B1F;
+    margin-left: 280px;
+    margin-bottom: 28px;
+  }
+
+  /* Headline */
+  .headline {
+    font-family: Georgia, serif;
+    font-size: 48px;
+    font-weight: 400;
+    line-height: 1.15;
+    color: #1A1A1A;
+    margin-left: 280px;
+    margin-bottom: 20px;
+    max-width: 1400px;
+  }
+
+  /* Standfirst */
+  .standfirst {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 20px;
+    line-height: 1.45;
+    color: #5A554F;
+    margin-left: 280px;
+    margin-bottom: 64px;
+    max-width: 1200px;
+  }
+
+  /* Flow row */
+  .flow {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    margin: 0 60px;
+    height: 320px;
+  }
+
+  .card {
+    width: 340px;
+    padding: 24px 0 0 0;
+    position: relative;
+  }
+
+  /* Hairline at top of each card */
+  .card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 0.5px;
+    background: #1A1A1A;
+  }
+
+  .card-eyebrow {
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #5A554F;
+    margin-bottom: 14px;
+    line-height: 1.3;
+  }
+
+  .card-headline {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 22px;
+    line-height: 1.3;
+    color: #1A1A1A;
+    margin-bottom: 14px;
+    font-weight: 400;
+  }
+
+  .card-body {
+    font-family: Georgia, serif;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #5A554F;
+  }
+
+  /* Arrow between cards */
+  .arrow {
+    flex: 0 0 60px;
+    position: relative;
+    align-self: center;
+    height: 24px;
+  }
+  .arrow svg {
+    display: block;
+    width: 60px;
+    height: 24px;
+  }
+
+  /* Cycle return arrow (curved, under cards) */
+  .cycle-return {
+    position: absolute;
+    left: 60px;
+    right: 60px;
+    top: 380px;
+    height: 130px;
+    pointer-events: none;
+  }
+  .cycle-return svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .cycle-label {
+    position: absolute;
+    top: 470px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #5A554F;
+  }
+
+  /* Closing italic */
+  .closing {
+    position: absolute;
+    bottom: 168px;
+    left: 280px;
+    right: 160px;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 18px;
+    line-height: 1.45;
+    color: #5A554F;
+    max-width: 1180px;
+  }
+
+  /* Footer rule + chrome */
+  .footer-rule {
+    position: absolute;
+    left: 96px;
+    right: 96px;
+    bottom: 64px;
+    height: 0.5px;
+    background: #1A1A1A;
+  }
+  .footer {
+    position: absolute;
+    left: 96px;
+    right: 96px;
+    bottom: 32px;
+    display: flex;
+    justify-content: space-between;
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #5A554F;
+  }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="section-numeral">03</div>
+
+  <div class="eyebrow">Challenge &middot; Why Most People Lose What They Built</div>
+  <h1 class="headline">The hardest part isn't building. It's not breaking.</h1>
+  <p class="standfirst">A network compounds for years and unravels in a week. Four moments where most people quietly let theirs go.</p>
+
+  <div class="flow">
+
+    <div class="card">
+      <div class="card-eyebrow">When someone loses their job</div>
+      <div class="card-headline">Call them. Not a message - a call.</div>
+      <p class="card-body">The first 48 hours are when everyone disappears. Be the one who shows up. You will be remembered for this longer than for any favour you ever ask later.</p>
+    </div>
+
+    <div class="arrow">
+      <svg viewBox="0 0 60 24" xmlns="http://www.w3.org/2000/svg">
+        <line x1="2" y1="12" x2="50" y2="12" stroke="#1A1A1A" stroke-width="0.5"/>
+        <polygon points="50,7 58,12 50,17" fill="#1A1A1A"/>
+      </svg>
+    </div>
+
+    <div class="card">
+      <div class="card-eyebrow">Between roles</div>
+      <div class="card-headline">Stay visible without performing.</div>
+      <p class="card-body">A line every other week to two or three people. Not "any leads" - a thought, a question, an article. The gap is when most people go quiet. Don't.</p>
+    </div>
+
+    <div class="arrow">
+      <svg viewBox="0 0 60 24" xmlns="http://www.w3.org/2000/svg">
+        <line x1="2" y1="12" x2="50" y2="12" stroke="#1A1A1A" stroke-width="0.5"/>
+        <polygon points="50,7 58,12 50,17" fill="#1A1A1A"/>
+      </svg>
+    </div>
+
+    <div class="card">
+      <div class="card-eyebrow">On the way up</div>
+      <div class="card-headline">Reply to the people you used to reply to.</div>
+      <p class="card-body">The drift happens by accident, not malice. Cold-replying old contacts after a promotion looks like asking. Warm-replying through it looks like character.</p>
+    </div>
+
+    <div class="arrow">
+      <svg viewBox="0 0 60 24" xmlns="http://www.w3.org/2000/svg">
+        <line x1="2" y1="12" x2="50" y2="12" stroke="#1A1A1A" stroke-width="0.5"/>
+        <polygon points="50,7 58,12 50,17" fill="#1A1A1A"/>
+      </svg>
+    </div>
+
+    <div class="card">
+      <div class="card-eyebrow">When you leave</div>
+      <div class="card-headline">Don't burn the bridge. Walk it slowly.</div>
+      <p class="card-body">Hand over cleanly, send the thank-yous in writing, name the people who helped. Resignations are remembered with more clarity than any work you did before them.</p>
+    </div>
+
+  </div>
+
+  <!-- Cycle return arrow: curves from far right back under the row to far left -->
+  <div class="cycle-return">
+    <svg viewBox="0 0 1600 130" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M 1580 0 C 1580 100, 1400 120, 800 120 C 200 120, 20 100, 20 0"
+            fill="none"
+            stroke="#5A554F"
+            stroke-width="0.5"
+            stroke-dasharray="2,3"/>
+      <polygon points="20,0 14,8 26,8" fill="#5A554F"/>
+    </svg>
+  </div>
+  <div class="cycle-label">The loop never stops</div>
+
+  <p class="closing">Every career runs through these four moments. The people who keep their network are not the ones who network harder - they are the ones who don't disappear when the script gets uncomfortable.</p>
+
+  <div class="footer-rule"></div>
+  <div class="footer">
+    <span>The Playbook &middot; v6</span>
+    <span>03 &middot; Challenge</span>
+    <span>Why Most People Lose What They Built</span>
+  </div>
+</div>
+</body>
+</html>
